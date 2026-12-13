@@ -1,32 +1,28 @@
-# Meu primeiro RXSS
-
 ---
-
-### RXSS — Minha Primeira Vulnerabilidade Oficial
+titulo: Reflected Cross-Site Scripting (RXSS)
+data: 2025-02-03
+resumo: Meu primeiro achado oficial: um RXSS em um projeto privado, da curiosidade ao pop-up na tela.
+tags: web, xss, bug bounty
+tipo: vulnerabilidade
+---
 
 **Um Passo Significativo na Minha Jornada em CyberSecurity 🚀**
 
-**publicado:** 3 de fevereiro de 2025
-
-**tempo de leitura:** 5 minutos
-
-Hoje, quero compartilhar um marco na minha carreira em CyberSecurity: identifiquei minha primeira vulnerabilidade oficial, uma Reflected Cross-Site Scripting (RXSS). 🚀
+Compartilho um achado na minha carreira em CyberSecurity: identifiquei essa vulnerabilidade, um Reflected Cross-Site Scripting (RXSS). 🚀
 
 ## O que é RXSS?
 
-⚪ Explicando de forma simples e direta o que é RXSS.
+🟪 Explicando de forma simples e direta o que é RXSS.
 
 — A vulnerabilidade Reflected Cross-Site Scripting (RXSS) acontece quando um site “reflete” algo que você digitou ou clicou, sem verificar se aquilo é seguro. Isso pode permitir que alguém malicioso envie um link especial para você. Quando você clica, o site executa um código oculto que pode, por exemplo, roubar suas informações ou fazer algo no site como se fosse você.
 
-⚪ Exemplo simples.
+🟪 Exemplo simples.
 
 — Imagine que você está em um mecanismo de busca. Você digita “pizza” e o site responde com “Resultados para pizza”. Se o site não verificar o que você digitou, alguém pode criar um link malicioso que, em vez de buscar por “pizza”, envie um código para roubar suas informações. E como o site exibe isso de volta sem verificar, o código acaba sendo executado no seu navegador.
 
-⚪ Como evitar isso?
+🟪 Como evitar isso?
 
 — Os sites podem corrigir isso validando tudo o que recebem antes de exibir de volta. Dessa forma, garantem que apenas conteúdos seguros sejam mostrados.
-
-A vulnerabilidade existe com certeza no vBulletin versão 4.2.3, então usaremos essa versão nas referências a seguir. O ponto de entrada para essa PHP Object Injection, a chamada vulnerável da função **unserialize()** do PHP, está localizada dentro do script **/private.php**:
 
 ## Qual foi sua análise inicial e o que despertou sua curiosidade/insight para descobrir a vulnerabilidade? E quando o pop-up apareceu, qual foi a reação?
 
@@ -37,7 +33,7 @@ A vulnerabilidade existe com certeza no vBulletin versão 4.2.3, então usaremos
 "<script>alert("TILTASx64")</script>"
 ```
 
-![image.png](image.png)
+![Pop-up do alert com a tag TILTASx64](image.png)
 
 *“Entrei em choque quando apareceu o pop-up 😁” — Vou deixar aqui uma pequena evidência: um print com minha tag "TILTASx64", simbolizando esse momento especial.*
 

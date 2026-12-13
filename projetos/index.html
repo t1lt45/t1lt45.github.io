@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projetos | t1lt45</title>
+    <meta name="description" content="Apps, ferramentas e PoCs de t1lt45: Red Team, Blue Team e Threat Intel.">
+    <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+    <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+<header class="site-header">
+    <a class="site-title" href="/">t1lt45</a>
+    <p class="site-subtitle">Security Researcher // Purple Team</p>
+    <nav class="site-nav">
+        <a href="/achados/">achados</a>
+        <a href="/pesquisas/">pesquisas &amp; estudos</a>
+        <a href="/projetos/" aria-current="page">projetos</a>
+        <a href="/tags/">tags</a>
+        <a href="/sobre/">sobre</a>
+    </nav>
+</header>
+
+<main>
+    <h1 class="page-title">Apps &amp; Ferramentas (Meus frankenstein)</h1>
+    <p class="page-desc">Aplicações, utilitários e PoCs (Proof of Concepts) desenvolvidos para automatizar rotinas, apoiar times internos e explorar vetores de ataque. De scripts simples a aplicações web.</p>
+
+    <div class="projetos-grid">
+
+        <section class="about-section team-red">
+            <h3>Red Team</h3>
+
+            <div class="card">
+                <h4>🟥 BugSniff (domain rec0n) <span class="versao">[v2.0]</span></h4>
+                <p class="stack">Stack: Python (Subfinder / Httpx / Katana)</p>
+                <p>Ferramenta CLI de automação para a fase inicial de <i><b>reconhecimento em Bug Bounty e pentests.</b></i> Enumera subdomínios em massa, valida quais estão ativos e faz o crawling dos hosts confirmados em busca de endpoints.</p>
+                <nav class="card-acoes">
+                    <a class="btn" href="/assets/img/preview.png" target="_blank">Ver Preview 🖼️</a>
+                    <a href="https://github.com/t1lt45/BugSniff" target="_blank">Ver Código</a>
+                </nav>
+            </div>
+
+            <div class="card card-placeholder">
+                <h4>[ Em Desenvolvimento ]</h4>
+                <p>Em construção.</p>
+            </div>
+        </section>
+
+        <section class="about-section team-blue">
+            <h3>Blue Team</h3>
+
+            <div class="card">
+                <h4>🟦 IR Handler (Incident Response Toolkit) <span class="versao">[v1.2]</span></h4>
+                <p class="stack">Stack: HTML, CSS, JS</p>
+                <p>Uma ferramenta Client-Side (HTML/JS) projetada para auxiliar Analistas de SOC, CSIRT e Blue Teamers a estruturar o fluxo de pensamento (Mindset) durante a análise de <i><b>incidentes de segurança.</b></i></p>
+                <nav class="card-acoes">
+                    <a class="btn" href="/apps/ir_handler/" target="_blank">Acessar ➔</a>
+                    <a href="https://github.com/t1lt45/ir_handler" target="_blank">Ver Código</a>
+                </nav>
+            </div>
+
+            <div class="card">
+                <h4>🟦 OpenCTI (Cyber Threat Intell)</h4>
+                <p>Uma plataforma de Cyber Threat Intelligence (CTI) que centraliza, correlaciona e contextualiza informações sobre ameaças. Para o time, amplia a capacidade de investigação, enriquecimento de IOCs e análise de contexto, <i><b>transformando dados de inteligência em insights acionáveis para os incidentes.</b></i></p>
+                <nav class="card-acoes">
+                    <a class="btn" href="/projetos/opencti/">Ver Preview 🖥️</a>
+                    <a href="https://github.com/opencti-platform/opencti" target="_blank">Open Source (fonte)</a>
+                </nav>
+            </div>
+
+            <div class="card card-placeholder">
+                <h4>[ Em Desenvolvimento ]</h4>
+                <p>Em construção.</p>
+            </div>
+        </section>
+
+    </div>
+</main>
+
+<footer>
+    <p>© 2026 t1lt45.</p>
+</footer>
+</body>
+</html>

@@ -5,25 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>OpenCTI (Cyber Threat Intell) - Preview | t1lt45</title>
 <meta name="description" content="Galeria de preview do deploy do OpenCTI: dashboard, monitoramento de conectores, indicadores, vulnerabilidades e setores.">
-<link rel="stylesheet" href="assets/css/style.css">
-<link rel="stylesheet" href="assets/css/gallery.css">
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/gallery.css">
 </head>
 <body>
-
-<header>
-    <h1>t1lt45</h1>
-    <p>Red Team // Blue Team // Malware Analysis</p>
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="projetos.html">Projetos</a>
-        <a href="sobre.html">Sobre</a>
+<header class="site-header">
+    <a class="site-title" href="/">t1lt45</a>
+    <p class="site-subtitle">Security Researcher // Purple Team</p>
+    <nav class="site-nav">
+        <a href="/achados/">achados</a>
+        <a href="/pesquisas/">pesquisas &amp; estudos</a>
+        <a href="/projetos/" aria-current="page">projetos</a>
+        <a href="/tags/">tags</a>
+        <a href="/sobre/">sobre</a>
     </nav>
 </header>
 
 <main>
-    <a class="preview-back" href="projetos.html">&larr; Voltar para Projetos</a>
+    <a class="voltar" href="/projetos/">&larr; projetos</a>
 
-    <h2>OpenCTI (Cyber Threat Intell)</h2>
+    <h1 class="page-title">OpenCTI (Cyber Threat Intell)</h1>
 
     <div class="preview-meta">
         <span class="preview-tag">Blue Team</span>
@@ -45,7 +47,7 @@
     <div class="gallery-grid" id="gallery">
 
         <button type="button" class="gallery-item" data-index="0">
-            <img src="assets/img/opencti/01-dashboard.png" alt="Dashboard geral do OpenCTI com indicadores, malwares e mapa de países mais visados" loading="lazy">
+            <img src="/assets/img/opencti/01-dashboard.png" alt="Dashboard geral do OpenCTI com indicadores, malwares e mapa de países mais visados" loading="lazy">
             <span class="gallery-caption">
                 <span class="g-title">Dashboard geral</span>
                 <span class="g-desc">Indicadores, malwares e relatórios ativos, ameaças mais recorrentes e mapa de países mais visados nos últimos 3 meses.</span>
@@ -53,7 +55,7 @@
         </button>
 
         <button type="button" class="gallery-item" data-index="1">
-            <img src="assets/img/opencti/02-monitoring.png" alt="Tela de monitoramento de ingestão do OpenCTI com conectores registrados" loading="lazy">
+            <img src="/assets/img/opencti/02-monitoring.png" alt="Tela de monitoramento de ingestão do OpenCTI com conectores registrados" loading="lazy">
             <span class="gallery-caption">
                 <span class="g-title">Ingestion Monitoring</span>
                 <span class="g-desc">Conectores registrados (feeds, enrichment, import/export), status de cada um e volume de leitura/escrita em tempo real.</span>
@@ -61,7 +63,7 @@
         </button>
 
         <button type="button" class="gallery-item" data-index="2">
-            <img src="assets/img/opencti/03-indicators.png" alt="Listagem de indicadores STIX no OpenCTI" loading="lazy">
+            <img src="/assets/img/opencti/03-indicators.png" alt="Listagem de indicadores STIX no OpenCTI" loading="lazy">
             <span class="gallery-caption">
                 <span class="g-title">Indicators</span>
                 <span class="g-desc">Base de indicadores em formato STIX, com filtros por pattern type e observable type — mais de 870K registros.</span>
@@ -69,7 +71,7 @@
         </button>
 
         <button type="button" class="gallery-item" data-index="3">
-            <img src="assets/img/opencti/04-vulnerabilities.png" alt="Catálogo de vulnerabilidades (CVEs) no OpenCTI" loading="lazy">
+            <img src="/assets/img/opencti/04-vulnerabilities.png" alt="Catálogo de vulnerabilidades (CVEs) no OpenCTI" loading="lazy">
             <span class="gallery-caption">
                 <span class="g-title">Vulnerabilities</span>
                 <span class="g-desc">Catálogo de CVEs cadastradas, com severidade CVSS3, datas de criação e última atualização.</span>
@@ -77,7 +79,7 @@
         </button>
 
         <button type="button" class="gallery-item" data-index="4">
-            <img src="assets/img/opencti/05-sectors.png" alt="Listagem de setores cadastrados no OpenCTI" loading="lazy">
+            <img src="/assets/img/opencti/05-sectors.png" alt="Listagem de setores cadastrados no OpenCTI" loading="lazy">
             <span class="gallery-caption">
                 <span class="g-title">Sectors</span>
                 <span class="g-desc">Categorização de setores usada para classificar e mapear vítimas e organizações-alvo.</span>

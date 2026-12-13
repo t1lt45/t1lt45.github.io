@@ -3,18 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RXSS | t1lt45</title>
-    <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
-    <link rel="stylesheet" href="../../assets/css/style.css">
+    <title>Reflected Cross-Site Scripting (RXSS) | t1lt45</title>
+    <meta name="description" content="Meu primeiro achado oficial: um RXSS em um projeto privado, da curiosidade ao pop-up na tela.">
+    <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+    <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body>
-    <nav style="margin: 20px;"><a href="../../index.html">← Voltar para o Início</a></nav>
-    <main><article><h1>Reflected Cross-Site Scripting (RXSS)</h1>
-<hr />
+<header class="site-header">
+    <a class="site-title" href="/">t1lt45</a>
+    <p class="site-subtitle">Security Researcher // Purple Team</p>
+    <nav class="site-nav">
+        <a href="/achados/" aria-current="page">achados</a>
+        <a href="/pesquisas/">pesquisas &amp; estudos</a>
+        <a href="/projetos/">projetos</a>
+        <a href="/tags/">tags</a>
+        <a href="/sobre/">sobre</a>
+    </nav>
+</header>
 
+<main>
+<a class="voltar" href="/achados/">&larr; achados</a>
+<article class="post">
+    <header class="post-header">
+        <h1>Reflected Cross-Site Scripting (RXSS)</h1>
+        <div class="post-meta"><span class="post-date">2025-02-03</span><span class="badge badge-vulnerabilidade">vulnerabilidade</span><span class="leitura">2 min de leitura</span><span class="tags"><a class="tag" href="/tags/web/">#web</a><a class="tag" href="/tags/xss/">#xss</a><a class="tag" href="/tags/bug-bounty/">#bug bounty</a></span></div>
+    </header>
 <p><strong>Um Passo Significativo na Minha Jornada em CyberSecurity 🚀</strong></p>
-<p><strong>publicado:</strong> 3 de fevereiro de 2025</p>
-<p><strong>tempo de leitura:</strong> 5 minutos</p>
 <p>Compartilho um achado na minha carreira em CyberSecurity: identifiquei essa vulnerabilidade, um Reflected Cross-Site Scripting (RXSS). 🚀</p>
 <h2>O que é RXSS?</h2>
 <p>🟪 Explicando de forma simples e direta o que é RXSS.</p>
@@ -23,20 +37,24 @@
 <p>— Imagine que você está em um mecanismo de busca. Você digita “pizza” e o site responde com “Resultados para pizza”. Se o site não verificar o que você digitou, alguém pode criar um link malicioso que, em vez de buscar por “pizza”, envie um código para roubar suas informações. E como o site exibe isso de volta sem verificar, o código acaba sendo executado no seu navegador.</p>
 <p>🟪 Como evitar isso?</p>
 <p>— Os sites podem corrigir isso validando tudo o que recebem antes de exibir de volta. Dessa forma, garantem que apenas conteúdos seguros sejam mostrados.</p>
-<p>A vulnerabilidade existe com certeza no vBulletin versão 4.2.3, então usaremos essa versão nas referências a seguir. O ponto de entrada para essa PHP Object Injection, a chamada vulnerável da função <strong>unserialize()</strong> do PHP, está localizada dentro do script <strong>/private.php</strong>:</p>
 <h2>Qual foi sua análise inicial e o que despertou sua curiosidade/insight para descobrir a vulnerabilidade? E quando o pop-up apareceu, qual foi a reação?</h2>
 <p>— Começando pela minha análise inicial: eu comecei pelo site mesmo, até porque sou “curioso” (e precisamos ser curiosos). Como atualmente estou vendo alguns conteúdos e estudos sobre Web Attack, comecei por ali, com o que eu já tinha até então. Passei a analisar o comportamento do site, navegando por todas as abas, botões, formulários, buscas, até que… Em uma dessas telas comecei a inserir payloads, mesmo sem forçar muito a página, até que consegui alterar pelo payload utilizado (print abaixo).</p>
 <pre><code class="language-bash">// Payload utilizado
 &quot;&lt;script&gt;alert(&quot;TILTASx64&quot;)&lt;/script&gt;&quot;
 </code></pre>
-<p><img alt="image.png" src="image.png" /></p>
+<p><img alt="Pop-up do alert com a tag TILTASx64" src="image.png" /></p>
 <p><em>“Entrei em choque quando apareceu o pop-up 😁” — Vou deixar aqui uma pequena evidência: um print com minha tag "TILTASx64", simbolizando esse momento especial.</em></p>
 <p>— Então… BOOM, o pop-up na minha tela. Eu travei na hora 😅 Não conseguia acreditar no que estava vendo, porque era minha primeira descoberta. Testei novamente para ter certeza, em outro navegador (ainda incrédulo) e BOOM, pop-up na tela de novo.</p>
 <p>— Com medo de ter feito algo errado, até porque é um projeto privado, fui conversar com o responsável pelo projeto para informar a descoberta que eu havia acabado de fazer.</p>
 <p>— E basicamente esse foi o processo desde o momento em que o projeto me foi apresentado e eu fui incluído nele.</p>
 <p>Vou continuar evoluindo e contribuindo para enfrentar os desafios da segurança no mundo digital.</p>
 <p>Espero ter contribuído de alguma forma.</p>
-<p>Nos vemos! 🚀</p></article></main>
-    <footer><p>© 2026 t1lt45.</p></footer>
+<p>Nos vemos! 🚀</p>
+</article>
+</main>
+
+<footer>
+    <p>© 2026 t1lt45.</p>
+</footer>
 </body>
 </html>
