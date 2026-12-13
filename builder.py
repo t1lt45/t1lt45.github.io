@@ -20,8 +20,9 @@ Cada index.md começa com um cabeçalho:
 
 Imagens ficam na mesma pasta do post e são referenciadas pelo nome (ex.: ![alt](print.png)).
 
-Gera: o index.html de cada post, o índice de cada seção, as páginas de tags e a home (/index.html).
-A pasta /tags/ é apagada e recriada a cada execução. /projetos/ e /sobre/ são escritas à mão.
+Gera: o index.html de cada post, o índice de cada seção, as páginas de tags, a home (/index.html)
+e /projetos/ (a partir da lista PROJETOS; miniaturas em /assets/img/projetos/<slug>.webp, 800x450).
+A pasta /tags/ é apagada e recriada a cada execução. /sobre/ e /projetos/opencti/ são escritas à mão.
 
 Uso: python builder.py   (requer: pip install markdown)
 """
@@ -63,6 +64,49 @@ SECOES = {
         'descricao': 'Notas de estudo, laboratórios e pesquisas sobre técnicas ofensivas e defensivas.',
     },
 }
+
+# /projetos/: um grupo por time, na ordem abaixo; cada projeto vira um card.
+TIMES = {
+    'red': {'titulo': 'Red Team', 'descricao': 'Ofensivo: recon e automação para bug bounty e pentest.'},
+    'blue': {'titulo': 'Blue Team', 'descricao': 'Defensivo: resposta a incidentes e threat intel.'},
+    'utilitarios': {'titulo': 'Utilitários', 'descricao': 'Ferramentas de apoio: escrever, documentar e publicar.'},
+}
+
+# links: (rótulo, url); o primeiro também é o destino da miniatura. versao é opcional.
+PROJETOS = [
+    {
+        'slug': 'bugsniff', 'time': 'red', 'nome': 'BugSniff', 'sub': 'domain recon',
+        'tipo': 'cli', 'versao': 'v2.0', 'stack': ['Python', 'Subfinder', 'httpx', 'Katana'],
+        'descricao': 'Automação da fase de recon em bug bounty e pentest: enumera subdomínios em massa, '
+                     'valida quais estão ativos e faz o crawling dos hosts confirmados em busca de endpoints.',
+        'links': [('preview', '/assets/img/preview.png'), ('código', 'https://github.com/t1lt45/BugSniff')],
+    },
+    {
+        'slug': 'ir-handler', 'time': 'blue', 'nome': 'IR Handler', 'sub': 'incident response toolkit',
+        'tipo': 'web app', 'versao': 'v1.2', 'stack': ['HTML', 'CSS', 'JavaScript'],
+        'descricao': 'Ferramenta client-side para analistas de SOC, CSIRT e Blue Team estruturarem o raciocínio '
+                     'durante a análise de incidentes: playbooks por vetor (phishing, documento, script, executável, '
+                     'rede, memória), timeline da investigação e relatório pronto para copiar ou exportar em PDF.',
+        'links': [('abrir', '/apps/ir_handler/'), ('código', 'https://github.com/t1lt45/ir_handler')],
+    },
+    {
+        'slug': 'opencti', 'time': 'blue', 'nome': 'OpenCTI', 'sub': 'cyber threat intelligence',
+        'tipo': 'plataforma', 'versao': 'deploy', 'stack': ['OpenCTI', 'STIX 2.1'],
+        'descricao': 'Deploy da plataforma de CTI que centraliza, correlaciona e contextualiza informações sobre '
+                     'ameaças. Amplia a investigação e o enriquecimento de IoCs, transformando dados de inteligência '
+                     'em insights acionáveis para os incidentes.',
+        'links': [('galeria', '/projetos/opencti/'),
+                  ('OpenCTI (open source)', 'https://github.com/opencti-platform/opencti')],
+    },
+    {
+        'slug': 'writeup-studio', 'time': 'utilitarios', 'nome': 'Writeup Studio', 'sub': 'editor do blog',
+        'tipo': 'web app', 'versao': 'v1.0', 'stack': ['HTML', 'CSS', 'JavaScript', 'Markdown'],
+        'descricao': 'O editor que eu uso para escrever os posts deste blog: modelos de writeup (ameaça, '
+                     'vulnerabilidade, pesquisa), prévia com o visual do site, prints colados direto no texto, '
+                     'defang de IoCs e checklist antes de publicar. Roda no navegador, sem instalar nada.',
+        'links': [('código', 'https://github.com/t1lt45/writeups_studio')],
+    },
+]
 
 # Ordem das abas do menu: (pasta, rótulo)
 ABAS = [('achados', 'achados'), ('pesquisas', 'pesquisas & estudos'), ('projetos', 'projetos'),
@@ -330,6 +374,51 @@ def gerar_tags(todos):
     return len(por_tag)
 
 
+def nova_aba(url):
+    """Links externos abrem em outra aba."""
+    return ' target="_blank" rel="noopener"' if url.startswith('http') else ''
+
+
+def card_projeto(p):
+    url = p['links'][0][1]
+    selos = f'<span class="badge badge-tipo">{html.escape(p["tipo"])}</span>'
+    if p.get('versao'):
+        selos += f'<span class="badge badge-versao">{html.escape(p["versao"])}</span>'
+    links = ''.join(f'<a href="{u}"{nova_aba(u)}>{html.escape(r)}</a>' for r, u in p['links'])
+    return f"""    <article class="projeto">
+        <a class="projeto-thumb" href="{url}"{nova_aba(url)} tabindex="-1"><img src="/assets/img/projetos/{p["slug"]}.webp" alt="" width="800" height="450" loading="lazy"></a>
+        <div class="projeto-corpo">
+            <div class="post-meta">{selos}<span class="projeto-stack">{html.escape(" / ".join(p["stack"]))}</span></div>
+            <h3>{html.escape(p["nome"])} <span class="projeto-sub">{html.escape(p["sub"])}</span></h3>
+            <p>{html.escape(p["descricao"])}</p>
+            <nav class="projeto-links">{links}</nav>
+        </div>
+    </article>"""
+
+
+def gerar_projetos():
+    grupos = []
+    for time, t in TIMES.items():
+        cards = [card_projeto(p) for p in PROJETOS if p['time'] == time]
+        if not cards:
+            continue
+        itens = '\n'.join(cards)
+        grupos.append(f"""<section class="grupo grupo-{time}">
+<h2>{t["titulo"]}</h2>
+<p class="page-desc">{t["descricao"]}</p>
+<div class="projetos-grid">
+{itens}
+</div>
+</section>""")
+    lista = '\n\n'.join(grupos)
+    corpo = f"""<h1 class="page-title">Projetos</h1>
+<p class="page-desc">Apps, utilitários e PoCs (meus frankensteins) para automatizar rotinas, apoiar times internos e explorar vetores de ataque. De scripts simples a aplicações web.</p>
+{lista}"""
+    escrever(os.path.join('projetos', 'index.html'),
+             pagina('Projetos', corpo, 'projetos', 'Apps, ferramentas e PoCs de t1lt45: Red Team, Blue Team e Threat Intel.'))
+    return len(PROJETOS)
+
+
 def gerar_home(todos):
     secoes_html = '\n'.join(
         f'    <a class="secao-card secao-{s}" href="/{s}/"><strong>{i["titulo"]}</strong><span>{i["descricao"]}</span></a>'
@@ -359,7 +448,8 @@ def gerar():
         gerar_secao(secao, todos)
     n_tags = gerar_tags(todos)
     gerar_home(todos)
-    print(f'[OK] {len(todos)} posts publicados, {n_tags} tags.')
+    n_projetos = gerar_projetos()
+    print(f'[OK] {len(todos)} posts publicados, {n_tags} tags, {n_projetos} projetos.')
 
 
 if __name__ == '__main__':

@@ -22,59 +22,64 @@
 </header>
 
 <main>
-    <h1 class="page-title">Apps &amp; Ferramentas (Meus frankenstein)</h1>
-    <p class="page-desc">Aplicações, utilitários e PoCs (Proof of Concepts) desenvolvidos para automatizar rotinas, apoiar times internos e explorar vetores de ataque. De scripts simples a aplicações web.</p>
+<h1 class="page-title">Projetos</h1>
+<p class="page-desc">Apps, utilitários e PoCs (meus frankensteins) para automatizar rotinas, apoiar times internos e explorar vetores de ataque. De scripts simples a aplicações web.</p>
+<section class="grupo grupo-red">
+<h2>Red Team</h2>
+<p class="page-desc">Ofensivo: recon e automação para bug bounty e pentest.</p>
+<div class="projetos-grid">
+    <article class="projeto">
+        <a class="projeto-thumb" href="/assets/img/preview.png" tabindex="-1"><img src="/assets/img/projetos/bugsniff.webp" alt="" width="800" height="450" loading="lazy"></a>
+        <div class="projeto-corpo">
+            <div class="post-meta"><span class="badge badge-tipo">cli</span><span class="badge badge-versao">v2.0</span><span class="projeto-stack">Python / Subfinder / httpx / Katana</span></div>
+            <h3>BugSniff <span class="projeto-sub">domain recon</span></h3>
+            <p>Automação da fase de recon em bug bounty e pentest: enumera subdomínios em massa, valida quais estão ativos e faz o crawling dos hosts confirmados em busca de endpoints.</p>
+            <nav class="projeto-links"><a href="/assets/img/preview.png">preview</a><a href="https://github.com/t1lt45/BugSniff" target="_blank" rel="noopener">código</a></nav>
+        </div>
+    </article>
+</div>
+</section>
 
-    <div class="projetos-grid">
+<section class="grupo grupo-blue">
+<h2>Blue Team</h2>
+<p class="page-desc">Defensivo: resposta a incidentes e threat intel.</p>
+<div class="projetos-grid">
+    <article class="projeto">
+        <a class="projeto-thumb" href="/apps/ir_handler/" tabindex="-1"><img src="/assets/img/projetos/ir-handler.webp" alt="" width="800" height="450" loading="lazy"></a>
+        <div class="projeto-corpo">
+            <div class="post-meta"><span class="badge badge-tipo">web app</span><span class="badge badge-versao">v1.2</span><span class="projeto-stack">HTML / CSS / JavaScript</span></div>
+            <h3>IR Handler <span class="projeto-sub">incident response toolkit</span></h3>
+            <p>Ferramenta client-side para analistas de SOC, CSIRT e Blue Team estruturarem o raciocínio durante a análise de incidentes: playbooks por vetor (phishing, documento, script, executável, rede, memória), timeline da investigação e relatório pronto para copiar ou exportar em PDF.</p>
+            <nav class="projeto-links"><a href="/apps/ir_handler/">abrir</a><a href="https://github.com/t1lt45/ir_handler" target="_blank" rel="noopener">código</a></nav>
+        </div>
+    </article>
+    <article class="projeto">
+        <a class="projeto-thumb" href="/projetos/opencti/" tabindex="-1"><img src="/assets/img/projetos/opencti.webp" alt="" width="800" height="450" loading="lazy"></a>
+        <div class="projeto-corpo">
+            <div class="post-meta"><span class="badge badge-tipo">plataforma</span><span class="badge badge-versao">deploy</span><span class="projeto-stack">OpenCTI / STIX 2.1</span></div>
+            <h3>OpenCTI <span class="projeto-sub">cyber threat intelligence</span></h3>
+            <p>Deploy da plataforma de CTI que centraliza, correlaciona e contextualiza informações sobre ameaças. Amplia a investigação e o enriquecimento de IoCs, transformando dados de inteligência em insights acionáveis para os incidentes.</p>
+            <nav class="projeto-links"><a href="/projetos/opencti/">galeria</a><a href="https://github.com/opencti-platform/opencti" target="_blank" rel="noopener">OpenCTI (open source)</a></nav>
+        </div>
+    </article>
+</div>
+</section>
 
-        <section class="about-section team-red">
-            <h3>Red Team</h3>
-
-            <div class="card">
-                <h4>🟥 BugSniff (domain rec0n) <span class="versao">[v2.0]</span></h4>
-                <p class="stack">Stack: Python (Subfinder / Httpx / Katana)</p>
-                <p>Ferramenta CLI de automação para a fase inicial de <i><b>reconhecimento em Bug Bounty e pentests.</b></i> Enumera subdomínios em massa, valida quais estão ativos e faz o crawling dos hosts confirmados em busca de endpoints.</p>
-                <nav class="card-acoes">
-                    <a class="btn" href="/assets/img/preview.png" target="_blank">Ver Preview 🖼️</a>
-                    <a href="https://github.com/t1lt45/BugSniff" target="_blank">Ver Código</a>
-                </nav>
-            </div>
-
-            <div class="card card-placeholder">
-                <h4>[ Em Desenvolvimento ]</h4>
-                <p>Em construção.</p>
-            </div>
-        </section>
-
-        <section class="about-section team-blue">
-            <h3>Blue Team</h3>
-
-            <div class="card">
-                <h4>🟦 IR Handler (Incident Response Toolkit) <span class="versao">[v1.2]</span></h4>
-                <p class="stack">Stack: HTML, CSS, JS</p>
-                <p>Uma ferramenta Client-Side (HTML/JS) projetada para auxiliar Analistas de SOC, CSIRT e Blue Teamers a estruturar o fluxo de pensamento (Mindset) durante a análise de <i><b>incidentes de segurança.</b></i></p>
-                <nav class="card-acoes">
-                    <a class="btn" href="/apps/ir_handler/" target="_blank">Acessar ➔</a>
-                    <a href="https://github.com/t1lt45/ir_handler" target="_blank">Ver Código</a>
-                </nav>
-            </div>
-
-            <div class="card">
-                <h4>🟦 OpenCTI (Cyber Threat Intell)</h4>
-                <p>Uma plataforma de Cyber Threat Intelligence (CTI) que centraliza, correlaciona e contextualiza informações sobre ameaças. Para o time, amplia a capacidade de investigação, enriquecimento de IOCs e análise de contexto, <i><b>transformando dados de inteligência em insights acionáveis para os incidentes.</b></i></p>
-                <nav class="card-acoes">
-                    <a class="btn" href="/projetos/opencti/">Ver Preview 🖥️</a>
-                    <a href="https://github.com/opencti-platform/opencti" target="_blank">Open Source (fonte)</a>
-                </nav>
-            </div>
-
-            <div class="card card-placeholder">
-                <h4>[ Em Desenvolvimento ]</h4>
-                <p>Em construção.</p>
-            </div>
-        </section>
-
-    </div>
+<section class="grupo grupo-utilitarios">
+<h2>Utilitários</h2>
+<p class="page-desc">Ferramentas de apoio: escrever, documentar e publicar.</p>
+<div class="projetos-grid">
+    <article class="projeto">
+        <a class="projeto-thumb" href="https://github.com/t1lt45/writeups_studio" target="_blank" rel="noopener" tabindex="-1"><img src="/assets/img/projetos/writeup-studio.webp" alt="" width="800" height="450" loading="lazy"></a>
+        <div class="projeto-corpo">
+            <div class="post-meta"><span class="badge badge-tipo">web app</span><span class="badge badge-versao">v1.0</span><span class="projeto-stack">HTML / CSS / JavaScript / Markdown</span></div>
+            <h3>Writeup Studio <span class="projeto-sub">editor do blog</span></h3>
+            <p>O editor que eu uso para escrever os posts deste blog: modelos de writeup (ameaça, vulnerabilidade, pesquisa), prévia com o visual do site, prints colados direto no texto, defang de IoCs e checklist antes de publicar. Roda no navegador, sem instalar nada.</p>
+            <nav class="projeto-links"><a href="https://github.com/t1lt45/writeups_studio" target="_blank" rel="noopener">código</a></nav>
+        </div>
+    </article>
+</div>
+</section>
 </main>
 
 <footer>
