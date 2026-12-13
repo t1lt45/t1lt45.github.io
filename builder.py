@@ -104,7 +104,8 @@ PROJETOS = [
         'descricao': 'O editor que eu uso para escrever os posts deste blog: modelos de writeup (ameaça, '
                      'vulnerabilidade, pesquisa), prévia com o visual do site, prints colados direto no texto, '
                      'defang de IoCs e checklist antes de publicar. Roda no navegador, sem instalar nada.',
-        'links': [('código', 'https://github.com/t1lt45/writeups_studio')],
+        'links': [('abrir', '/writeups_studio/'), ('código', 'https://github.com/t1lt45/writeups_studio'),
+                  ('apoiar', 'https://ko-fi.com/t1lt45')],
     },
 ]
 
