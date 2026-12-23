@@ -172,4 +172,4 @@ No fim, não teve exploit nem zero-day. O atacante só precisava que eu confiass
 
 *Termos técnicos como phishing, payload, clipboard e IoC foram mantidos em inglês, como são usados na comunidade de segurança.*
 
-*Agradecimento especial ao "strellas" por revisar o conteúdo aqui compartilhado, `tmj *-*` .*
+*Agradecimento especial ao <a href="https://deobfuscation.club" target="_blank" rel="noopener">str3llas</a> por revisar o conteúdo aqui compartilhado, `tmj *-*` .*
